@@ -1,0 +1,26 @@
+name,price,cost,category,stock,barcode,description
+Espresso,15.00,5.00,Beverages,100,BEV001,Rich espresso shot
+Cappuccino,20.00,7.00,Beverages,100,BEV002,Creamy cappuccino
+Latte,22.00,8.00,Beverages,100,BEV003,Smooth latte
+Americano,18.00,6.00,Beverages,100,BEV004,Classic americano
+Mocha,25.00,9.00,Beverages,80,BEV005,Chocolate coffee blend
+Club Sandwich,45.00,18.00,Food,50,FOOD001,Triple decker sandwich
+Caesar Salad,40.00,15.00,Food,40,FOOD002,Fresh caesar salad
+Chicken Wrap,38.00,16.00,Food,45,FOOD003,Grilled chicken wrap
+Pasta Bowl,50.00,20.00,Food,35,FOOD004,Italian pasta with sauce
+Burger,55.00,22.00,Food,40,FOOD005,Classic beef burger
+Croissant,20.00,6.00,Bakery,60,BAK001,Buttery croissant
+Muffin,18.00,5.00,Bakery,70,BAK002,Blueberry muffin
+Bagel,15.00,4.50,Bakery,80,BAK003,Fresh baked bagel
+Danish,22.00,7.00,Bakery,50,BAK004,Sweet danish pastry
+Donut,12.00,4.00,Bakery,90,BAK005,Glazed donut
+Bottled Water,10.00,2.50,Beverages,200,BEV006,Purified water
+Orange Juice,22.00,9.00,Beverages,75,BEV007,Fresh squeezed
+Iced Tea,16.00,5.50,Beverages,85,BEV008,Refreshing iced tea
+Smoothie,32.00,12.00,Beverages,60,BEV009,Fruit smoothie
+Soda,12.00,3.50,Beverages,150,BEV010,Carbonated soft drink
+Chocolate Cake,30.00,11.00,Desserts,30,DES001,Rich chocolate cake
+Cheesecake,32.00,12.50,Desserts,25,DES002,New York style cheesecake
+Brownie,18.00,6.50,Desserts,40,DES003,Fudge brownie
+Cookie,11.00,3.50,Desserts,100,DES004,Chocolate chip cookie
+Ice Cream,25.00,9.00,Desserts,50,DES005,Premium ice cream

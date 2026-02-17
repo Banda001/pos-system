@@ -1,0 +1,24 @@
+{
+  "name": "Advanced POS System",
+  "short_name": "POS Pro",
+  "description": "Professional Point of Sale system with local storage",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#2c3e50",
+  "theme_color": "#2c3e50",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAABNklEQVR4nO2WMU7DQBBFX4QoKJAQBR0lHRUlF+AKnIArcAVuwBW4AifgBFyBK3ACSkpKOgoKJAqE+KXRSCPLXq9jJ0h5UmQ7O/Nm/OfsGPpQF5gCc2AFPAO7uu+AZ2ABTIE6VeAemAMHYAu8Ai/AO/CjY6v7FpgBY+AqVOAWWAJfwA/wBbwBH8An8K37p+5fwBK4CRG4BN6BX2Cv+xZ4A96Bb93/dP8C3oDfuu+BS1+BC2Cj+w5YAx/Ap+5b3b90/9L9U/c/dV/rvtH9wlfgXPctsAI+dN/o/qX7l+6fum90/9T9S/cv3b90X+u+0f3cV+BC9y2wBj50/9T9S/dP3Td0/9L9S/cv3b90X+u+0f3CV+Bc9y2wAj50/9T9S/dP3Td0/9L9S/cv3b90X+u+0f3cV+AcWAB/wBG4jNUfGJJH9z9jBdwAAAAASUVORK5CYII=",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAABNklEQVR4nO2WMU7DQBBFX4QoKJAQBR0lHRUlF+AKnIArcAVuwBW4AifgBFyBK3ACSkpKOgoKJAqE+KXRSCPLXq9jJ0h5UmQ7O/Nm/OfsGPpQF5gCc2AFPAO7uu+AZ2ABTIE6VeAemAMHYAu8Ai/AO/CjY6v7FpgBY+AqVOAWWAJfwA/wBbwBH8An8K37p+5fwBK4CRG4BN6BX2Cv+xZ4A96Bb93/dP8C3oDfuu+BS1+BC2Cj+w5YAx/Ap+5b3b90/9L9U/c/dV/rvtH9wlfgXPctsAI+dN/o/qX7l+6fum90/9T9S/cv3b90X+u+0f3cV+BC9y2wBj50/9T9S/dP3Td0/9L9S/cv3b90X+u+0f3CV+Bc9y2wAj50/9T9S/dP3Td0/9L9S/cv3b90X+u+0f3cV+AcWAB/wBG4jNUfGJJH9z9jBdwAAAAASUVORK5CYII=",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["business", "finance", "productivity"],
+  "screenshots": []
+}

@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced POS System</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="theme-color" content="#2c3e50">
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAABNklEQVR4nO2WMU7DQBBFX4QoKJAQBR0lHRUlF+AKnIArcAVuwBW4AifgBFyBK3ACSkpKOgoKJAqE+KXRSCPLXq9jJ0h5UmQ7O/Nm/OfsGPpQF5gCc2AFPAO7uu+AZ2ABTIE6VeAemAMHYAu8Ai/AO/CjY6v7FpgBY+AqVOAWWAJfwA/wBbwBH8An8K37p+5fwBK4CRG4BN6BX2Cv+xZ4A96Bb93/dP8C3oDfuu+BS1+BC2Cj+w5YAx/Ap+5b3b90/9L9U/c/dV/rvtH9wlfgXPctsAI+dN/o/qX7l+6fum90/9T9S/cv3b90X+u+0f3cV+BC9y2wBj50/9T9S/dP3Td0/9L9S/cv3b90X+u+0f3CV+Bc9y2wAj50/9T9S/dP3Td0/9L9S/cv3b90X+u+0f3cV+AcWAB/wBG4jNUfGJJH9z9jBdwAAAAASUVORK5CYII=">
+</head>
+<body>
+    <!-- Navigation Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>📊 POS Pro</h2>
+            <button id="sidebarToggle" class="toggle-btn">☰</button>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#" data-view="sales" class="nav-link active">💰 Sales</a></li>
+            <li><a href="#" data-view="products" class="nav-link">📦 Products</a></li>
+            <li><a href="#" data-view="reports" class="nav-link">📈 Reports</a></li>
+            <li><a href="#" data-view="customers" class="nav-link">👥 Customers</a></li>
+            <li><a href="#" data-view="cashiers" class="nav-link">👤 Cashiers</a></li>
+            <li><a href="#" data-view="settings" class="nav-link">⚙️ Settings</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <div class="storage-info">
+                <small id="storageInfo">Storage: 0 KB</small>
+            </div>
+            <button id="syncBtn" class="btn-icon" title="Export Data">💾</button>
+            <button id="importBtn" class="btn-icon" title="Import Data">📥</button>
+        </div>
+    </nav>
+
+    <div class="main-wrapper">
+        <header class="top-header">
+            <div class="header-left">
+                <button id="menuToggle" class="menu-btn">☰</button>
+                <h1 id="viewTitle">Sales Terminal</h1>
+            </div>
+            <div class="header-right">
+                <span id="currentDateTime"></span>
+                <span class="user-badge" id="cashierBadge">👤 Not Logged In</span>
+                <button id="cashierMenuBtn" class="btn-icon" title="Cashier Menu">⚙️</button>
+            </div>
+        </header>
+
+        <!-- Sales View -->
+        <div id="salesView" class="view-content active">
+            <div class="sales-layout">
+                <section class="products-section">
+                    <div class="section-header">
+                        <div class="search-bar">
+                            <input type="text" id="productSearch" placeholder="🔍 Search products by name or scan barcode...">
+                            <select id="categoryFilter" class="category-select">
+                                <option value="">All Categories</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="productGrid" class="product-grid"></div>
+                </section>
+
+                <section class="cart-section">
+                    <div class="cart-header">
+                        <h2>Current Sale</h2>
+                        <div style="display: flex; gap: 5px;">
+                            <button id="viewHeldSalesBtn" class="btn-icon" title="View Held Sales">📋</button>
+                            <button id="holdSaleBtn" class="btn-icon" title="Hold Sale">⏸️</button>
+                        </div>
+                    </div>
+                    <div id="cartItems" class="cart-items"></div>
+                    <div class="cart-summary">
+                        <div class="summary-row">
+                            <span>Items:</span>
+                            <span id="itemCount">0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">K0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Discount:</span>
+                            <span id="discount">K0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span id="taxLabel">Tax (16%):</span>
+                            <span id="tax">K0.00</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total:</span>
+                            <span id="total">K0.00</span>
+                        </div>
+                    </div>
+                    <div class="cart-actions">
+                        <button id="applyDiscountBtn" class="btn-secondary">💳 Discount</button>
+                        <button id="clearCartBtn" class="btn-secondary">🗑️ Clear</button>
+                        <button id="checkoutBtn" class="btn-primary">💰 Checkout</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Products Management View -->
+        <div id="productsView" class="view-content">
+            <div class="view-header">
+                <button id="addProductBtn" class="btn-primary">+ Add New Product</button>
+                <button id="importProductsBtn" class="btn-secondary">📥 Import CSV</button>
+                <button id="exportProductsBtn" class="btn-secondary">📤 Export CSV</button>
+            </div>
+            <div class="table-container">
+                <table id="productsTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Barcode</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Reports View -->
+        <div id="reportsView" class="view-content">
+            <div class="view-header">
+                <button id="downloadReportBtn" class="btn-primary">📄 Download PDF Report</button>
+            </div>
+            <div class="reports-grid">
+                <div class="report-card">
+                    <h3>Today's Sales</h3>
+                    <div class="report-value" id="todaySales">K0.00</div>
+                    <small id="todayTransactions">0 transactions</small>
+                </div>
+                <div class="report-card">
+                    <h3>This Week</h3>
+                    <div class="report-value" id="weekSales">K0.00</div>
+                    <small id="weekTransactions">0 transactions</small>
+                </div>
+                <div class="report-card">
+                    <h3>This Month</h3>
+                    <div class="report-value" id="monthSales">K0.00</div>
+                    <small id="monthTransactions">0 transactions</small>
+                </div>
+                <div class="report-card">
+                    <h3>Total Revenue</h3>
+                    <div class="report-value" id="totalRevenue">K0.00</div>
+                    <small id="totalTransactions">0 transactions</small>
+                </div>
+            </div>
+            <div class="report-section">
+                <h3>Recent Transactions</h3>
+                <div id="salesHistory" class="sales-history"></div>
+            </div>
+            <div class="report-section">
+                <h3>Top Selling Products</h3>
+                <div id="topProducts" class="top-products"></div>
+            </div>
+        </div>
+
+        <!-- Customers View -->
+        <div id="customersView" class="view-content">
+            <div class="view-header">
+                <button id="addCustomerBtn" class="btn-primary">+ Add Customer</button>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Total Purchases</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customersTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Cashiers View -->
+        <div id="cashiersView" class="view-content">
+            <div class="view-header">
+                <button id="addCashierBtn" class="btn-primary">+ Add Cashier</button>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Total Sales</th>
+                            <th>Revenue</th>
+                            <th>Hours Worked</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cashiersTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Settings View -->
+        <div id="settingsView" class="view-content">
+            <div class="settings-container">
+                <div class="settings-section">
+                    <h3>Store Information</h3>
+                    <form id="storeForm">
+                        <label>Store Name</label>
+                        <input type="text" id="storeName" placeholder="My Store">
+                        <label>Store Address</label>
+                        <input type="text" id="storeAddress" placeholder="123 Main St">
+                        <label>Phone Number</label>
+                        <input type="tel" id="storePhone" placeholder="+1 234 567 8900">
+                        <button type="submit" class="btn-primary">Save Store Info</button>
+                    </form>
+                </div>
+                <div class="settings-section">
+                    <h3>Tax Settings</h3>
+                    <form id="taxForm">
+                        <label>Tax Rate (%)</label>
+                        <input type="number" id="taxRate" step="0.01" min="0" max="100" value="16">
+                        <label>Currency</label>
+                        <select id="currency">
+                            <option value="ZMW">ZMW (K) - Zambian Kwacha</option>
+                            <option value="USD">USD ($)</option>
+                            <option value="EUR">EUR (€)</option>
+                            <option value="GBP">GBP (£)</option>
+                            <option value="JPY">JPY (¥)</option>
+                        </select>
+                        <button type="submit" class="btn-primary">Save Tax Settings</button>
+                    </form>
+                </div>
+                <div class="settings-section">
+                    <h3>Receipt Settings</h3>
+                    <form id="receiptForm">
+                        <label>
+                            <input type="checkbox" id="printReceipt" checked>
+                            Auto-print receipts
+                        </label>
+                        <label>
+                            <input type="checkbox" id="whatsappReceipt">
+                            Show WhatsApp share button after sale
+                        </label>
+                        <label>Receipt Footer Message</label>
+                        <textarea id="receiptFooter" rows="3" placeholder="Thank you for your business!"></textarea>
+                        <button type="submit" class="btn-primary">Save Receipt Settings</button>
+                    </form>
+                </div>
+                <div class="settings-section danger-zone">
+                    <h3>Data Management</h3>
+                    <button id="renumberProductsBtn" class="btn-secondary">🔢 Renumber Product IDs</button>
+                    <p><small>This will renumber all products to sequential IDs (1, 2, 3, 4...). This won't affect sales history.</small></p>
+                    <br>
+                    <button id="clearDataBtn" class="btn-danger">⚠️ Clear All Data</button>
+                    <p><small>This will delete all products, sales, and settings. This action cannot be undone.</small></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add/Edit Product</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="productForm">
+                <input type="hidden" id="productId">
+                <div class="form-group">
+                    <label>Product Name *</label>
+                    <input type="text" id="productName" placeholder="Enter product name" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Price *</label>
+                        <input type="number" id="productPrice" placeholder="0.00" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Cost</label>
+                        <input type="number" id="productCost" placeholder="0.00" step="0.01" min="0">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Category</label>
+                        <input type="text" id="productCategory" placeholder="e.g., Beverages" list="categories">
+                        <datalist id="categories"></datalist>
+                    </div>
+                    <div class="form-group">
+                        <label>Stock Quantity *</label>
+                        <input type="number" id="productStock" placeholder="0" min="0" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Barcode/SKU</label>
+                    <input type="text" id="productBarcode" placeholder="Enter barcode or SKU">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="productDescription" rows="3" placeholder="Product description (optional)"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="document.getElementById('productModal').style.display='none'">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content checkout-modal">
+            <div class="modal-header">
+                <h2>Complete Payment</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="checkout-content">
+                <div class="payment-summary">
+                    <div class="summary-item">
+                        <span>Subtotal:</span>
+                        <span id="checkoutSubtotal">K0.00</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Discount:</span>
+                        <span id="checkoutDiscount">K0.00</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Tax:</span>
+                        <span id="checkoutTax">K0.00</span>
+                    </div>
+                    <div class="summary-item total">
+                        <span>Total:</span>
+                        <span id="paymentTotal">K0.00</span>
+                    </div>
+                </div>
+                
+                <div class="customer-section">
+                    <label>Customer (Optional)</label>
+                    <select id="customerSelect">
+                        <option value="">Walk-in Customer</option>
+                    </select>
+                </div>
+
+                <div class="payment-methods">
+                    <button class="payment-btn" data-method="cash">
+                        <span class="payment-icon">💵</span>
+                        <span>Cash</span>
+                    </button>
+                    <button class="payment-btn" data-method="card">
+                        <span class="payment-icon">💳</span>
+                        <span>Card</span>
+                    </button>
+                    <button class="payment-btn" data-method="mobile">
+                        <span class="payment-icon">📱</span>
+                        <span>Mobile Pay</span>
+                    </button>
+                    <button class="payment-btn" data-method="other">
+                        <span class="payment-icon">🏦</span>
+                        <span>Other</span>
+                    </button>
+                </div>
+
+                <div id="cashPayment" class="payment-details">
+                    <label>Amount Received</label>
+                    <input type="number" id="cashAmount" placeholder="0.00" step="0.01" min="0">
+                    <div class="quick-amounts">
+                        <button class="quick-amount" data-amount="10">K10</button>
+                        <button class="quick-amount" data-amount="20">K20</button>
+                        <button class="quick-amount" data-amount="50">K50</button>
+                        <button class="quick-amount" data-amount="100">K100</button>
+                        <button class="quick-amount" data-amount="200">K200</button>
+                    </div>
+                    <div class="change-display">
+                        <span>Change:</span>
+                        <span id="changeAmount" class="change-amount">K0.00</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Notes (Optional)</label>
+                    <textarea id="saleNotes" rows="2" placeholder="Add notes to this sale..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="document.getElementById('checkoutModal').style.display='none'">Cancel</button>
+                    <button id="confirmPaymentBtn" class="btn-primary" disabled>Complete Sale</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="discountModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Apply Discount</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="discountForm">
+                <div class="form-group">
+                    <label>Discount Type</label>
+                    <select id="discountType">
+                        <option value="percentage">Percentage (%)</option>
+                        <option value="fixed">Fixed Amount ($)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Discount Value</label>
+                    <input type="number" id="discountValue" placeholder="0" step="0.01" min="0" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="document.getElementById('discountModal').style.display='none'">Cancel</button>
+                    <button type="submit" class="btn-primary">Apply</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="customerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Customer</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="customerForm">
+                <input type="hidden" id="customerId">
+                <div class="form-group">
+                    <label>Name *</label>
+                    <input type="text" id="customerName" placeholder="Customer name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="customerEmail" placeholder="customer@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" id="customerPhone" placeholder="+1 234 567 8900">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="document.getElementById('customerModal').style.display='none'">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Customer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <input type="file" id="importFileInput" accept=".json,.csv" style="display:none;">
+
+    <!-- Held Sales Modal -->
+    <div id="heldSalesModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Held Sales</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div style="padding: 25px;">
+                <div id="heldSalesList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cashier Login Modal -->
+    <div id="cashierLoginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Cashier Login</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="cashierLoginForm" style="padding: 25px;">
+                <div class="form-group">
+                    <label>Cashier Name</label>
+                    <select id="loginCashierName" required>
+                        <option value="">Select Cashier</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>PIN</label>
+                    <input type="password" id="loginCashierPin" placeholder="Enter 4-digit PIN" maxlength="4" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Login & Clock In</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cashier Form Modal -->
+    <div id="cashierModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add/Edit Cashier</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="cashierForm" style="padding: 25px;">
+                <input type="hidden" id="cashierId">
+                <div class="form-group">
+                    <label>Name *</label>
+                    <input type="text" id="cashierName" placeholder="Cashier name" required>
+                </div>
+                <div class="form-group">
+                    <label>PIN (4 digits) *</label>
+                    <input type="password" id="cashierPin" placeholder="0000" maxlength="4" pattern="[0-9]{4}" required>
+                </div>
+                <div class="form-group">
+                    <label>Role</label>
+                    <select id="cashierRole">
+                        <option value="cashier">Cashier</option>
+                        <option value="supervisor">Supervisor</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="cashierActive" checked>
+                        Active
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="document.getElementById('cashierModal').style.display='none'">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Cashier</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cashier Menu Modal -->
+    <div id="cashierMenuModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Cashier Menu</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div style="padding: 25px;">
+                <div id="cashierMenuContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="storage.js"></script>
+    <script src="utils.js"></script>
+    <script src="app.js"></script>
+    <script src="cashier-system.js"></script>
+</body>
+</html>
